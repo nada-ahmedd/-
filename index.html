@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التوريد الذكية ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="logo-title">
+            <div class="logo"><i class="fas fa-truck"></i></div>
+            <div>
+                <div class="title-main">منصة التوريد الذكية</div>
+                <div class="title-subtitle">الربط بين الموردين والعملاء</div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <div class="search-container">
+                <button class="search-btn" onclick="toggleSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="search-dropdown" id="searchDropdown">
+                    <div class="search-item" onclick="quickSearch('orders')">
+                        <div class="search-icon"
+                            style="background: linear-gradient(135deg, var(--primary), var(--primary-light));"><i
+                                class="fas fa-box"></i></div>
+                        <div>طلبات التوريد</div>
+                    </div>
+                    <div class="search-item" onclick="quickSearch('suppliers')">
+                        <div class="search-icon"
+                            style="background: linear-gradient(135deg, var(--success-light), var(--success));">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>الموردين</div>
+                    </div>
+                    <div class="search-item" onclick="quickSearch('customers')">
+                        <div class="search-icon"
+                            style="background: linear-gradient(135deg, var(--warning-light), var(--warning));">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div>العملاء</div>
+                    </div>
+                    <div class="search-item" onclick="quickSearch('reports')">
+                        <div class="search-icon"
+                            style="background: linear-gradient(135deg, var(--danger-light), var(--danger));"><i
+                                class="fas fa-chart-bar"></i></div>
+                        <div>التقارير</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="role-dropdown">
+                <div class="role-btn" onclick="toggleRole()">
+                    <i class="fas fa-user-crown"></i>
+                    <span id="currentRole">المدير</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="role-menu" id="roleMenu">
+                    <div class="role-item active" data-role="المدير"
+                        data-subtitle="إدارة شاملة للمنصة والإشراف على جميع العمليات">المدير</div>
+                    <div class="role-item" data-role="المورد" data-subtitle="إدارة طلباتك والمخزون بكفاءة عالية">المورد
+                    </div>
+                    <div class="role-item" data-role="العميل" data-subtitle="متابعة طلباتك وإدارة مشترياتك بسهولة">
+                        العميل</div>
+                </div>
+            </div>
+
+            <div class="notifications">
+                <button class="notification-btn" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">5</div>
+                </button>
+            </div>
+
+            <div class="user-avatar" onclick="showProfile()">أح</div>
+            <button class="mobile-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Bottom Navbar -->
+    <nav class="bottom-navbar">
+        <div class="nav-item active" onclick="switchPage('dashboard')">
+            <div class="nav-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <span>لوحة التحكم</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('suppliers')">
+            <div class="nav-icon"><i class="fas fa-truck"></i></div>
+            <span>الموردين</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('customers')">
+            <div class="nav-icon"><i class="fas fa-user-tie"></i></div>
+            <span>العملاء</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('orders')">
+            <div class="nav-icon"><i class="fas fa-boxes"></i></div>
+            <span>الطلبات</span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="mobile-close" onclick="toggleMobileMenu()">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="nav-item active" onclick="switchPage('dashboard')">
+            <div class="nav-icon"><i class="fas fa-tachometer-alt"></i></div>
+            <span>لوحة التحكم</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('suppliers')">
+            <div class="nav-icon"><i class="fas fa-truck"></i></div>
+            <span>الموردين</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('customers')">
+            <div class="nav-icon"><i class="fas fa-user-tie"></i></div>
+            <span>العملاء</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('orders')">
+            <div class="nav-icon"><i class="fas fa-boxes"></i></div>
+            <span>الطلبات</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title" id="pageTitle">لوحة التحكم - المدير</h1>
+            <p class="page-subtitle" id="pageSubtitle">إدارة شاملة للمنصة والإشراف على جميع العمليات</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card stat-primary">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-value">94.5%</div>
+                <div class="stat-label">معدل النجاح<br><span style="font-size: 0.9rem;">مكتمل 323</span></div>
+            </div>
+            <div class="stat-card stat-success">
+                <div class="stat-icon"><i class="fas fa-box"></i></div>
+                <div class="stat-value">342</div>
+                <div class="stat-label">الطلبات النشطة<br><span style="font-size: 0.9rem;">إجمالي 28+</span></div>
+            </div>
+            <div class="stat-card stat-purple">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-value">127</div>
+                <div class="stat-label">الأعضاء الجدد<br><span style="font-size: 0.9rem;">إجمالي 12</span></div>
+            </div>
+            <div class="stat-card stat-blue">
+                <div class="stat-icon"><i class="fas fa-lock"></i></div>
+                <div class="stat-value">48</div>
+                <div class="stat-label">المشروعات المؤمنة<br><span style="font-size: 0.9rem;">5+ قيد التنفيذ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+            <!-- Members Table Section -->
+            <div class="members-section">
+                <div class="members-header">
+                    <div class="members-title">
+                        <i class="fas fa-receipt"></i>آخر الطلبات والمعاملات
+                    </div>
+                    <button class="tab-btn" style="padding: 8px 20px; font-size: 13px; margin-left: auto;"
+                        onclick="viewAllOrders()">عرض الكل</button>
+                </div>
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="status-badge status-success"><i class="fas fa-check"></i> مكتمل</span></td>
+                            <td>2025/10/15</td>
+                            <td>أحمد علي</td>
+                            <td>ahmed@example.com</td>
+                            <td>
+                                <div class="member-avatar"
+                                    style="background: linear-gradient(135deg, #ff8a80, #ff6b6b); width: 45px; height: 45px; font-size: 0.9rem;"
+                                    onclick="viewOrder('2456')">#2456</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-warning"><i class="fas fa-clock"></i> قيد
+                                    التنفيذ</span></td>
+                            <td>2025/10/15</td>
+                            <td>فاطمة محمد</td>
+                            <td>fatima@example.com</td>
+                            <td>
+                                <div class="member-avatar"
+                                    style="background: linear-gradient(135deg, var(--success-light), var(--success)); width: 45px; height: 45px; font-size: 0.9rem;"
+                                    onclick="viewOrder('2455')">#2455</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-info"><i class="fas fa-user-clock"></i> جديد</span>
+                            </td>
+                            <td>2025/10/14</td>
+                            <td>محمد صالح</td>
+                            <td>mohammed@example.com</td>
+                            <td>
+                                <div class="member-avatar"
+                                    style="background: linear-gradient(135deg, var(--secondary), var(--primary-light)); width: 45px; height: 45px; font-size: 0.9rem;"
+                                    onclick="viewOrder('2454')">#2454</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-badge status-success"><i class="fas fa-check"></i> مكتمل</span></td>
+                            <td>2025/10/14</td>
+                            <td>سارة أحمد</td>
+                            <td>sara@example.com</td>
+                            <td>
+                                <div class="member-avatar"
+                                    style="background: linear-gradient(135deg, var(--danger-light), var(--danger)); width: 45px; height: 45px; font-size: 0.9rem;"
+                                    onclick="viewOrder('2453')">#2453</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Combined Projects & Monthly Performance -->
+            <div class="projects-performance">
+                <div class="performance-header-combined">
+                    <div class="performance-title-combined">
+                        <i class="fas fa-rocket"></i>
+                        <span>أداء المشاريع والأداء الشهري</span>
+                    </div>
+                    <div class="performance-tabs">
+                        <button class="tab-btn active" onclick="switchTab('projects')">أداء المشاريع</button>
+                        <button class="tab-btn" onclick="switchTab('monthly')">الأداء الشهري</button>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div class="projects-content active" id="projectsTab">
+                    <div class="projects-grid">
+                        <div class="project-item project-primary">
+                            <div class="project-circle">95%</div>
+                            <div class="project-name">مشروع تطوير التطبيق</div>
+                            <div class="project-time">تبقي 15 يوم</div>
+                            <div class="project-bar">
+                                <div class="project-fill" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="project-item project-success">
+                            <div class="project-circle">87%</div>
+                            <div class="project-name">تحليل البيانات</div>
+                            <div class="project-time">تبقي 30 يوم</div>
+                            <div class="project-bar">
+                                <div class="project-fill" data-width="87%"></div>
+                            </div>
+                        </div>
+                        <div class="project-item project-purple">
+                            <div class="project-circle">94%</div>
+                            <div class="project-name">تسويق المنتج الجديد</div>
+                            <div class="project-time">تبقي 30 يوم</div>
+                            <div class="project-bar">
+                                <div class="project-fill" data-width="94%"></div>
+                            </div>
+                        </div>
+                        <div class="project-item project-danger">
+                            <div class="project-circle">91%</div>
+                            <div class="project-name">دعم العملاء</div>
+                            <div class="project-time">تبقي 5 أيام</div>
+                            <div class="project-bar">
+                                <div class="project-fill" data-width="91%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Performance Tab -->
+                <div class="monthly-content" id="monthlyTab">
+                    <div class="monthly-stats-grid">
+                        <div class="monthly-stat">
+                            <div class="monthly-value" style="color: var(--success);">+24.5%</div>
+                            <div class="monthly-label">نمو المبيعات</div>
+                        </div>
+                        <div class="monthly-stat">
+                            <div class="monthly-value" style="color: var(--primary);">98.2%</div>
+                            <div class="monthly-label">معدل الرضا</div>
+                        </div>
+                        <div class="monthly-stat">
+                            <div class="monthly-value" style="color: var(--warning);">1.2 يوم</div>
+                            <div class="monthly-label">متوسط التسليم</div>
+                        </div>
+                        <div class="monthly-stat">
+                            <div class="monthly-value" style="color: var(--success);">₪ 245,340</div>
+                            <div class="monthly-label">إجمالي الإيرادات</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="quick-actions">
+            <div class="quick-action-card" onclick="addSupplier()">
+                <div class="quick-action-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="quick-action-title">إضافة مورد جديد</div>
+                <div class="quick-action-desc">أضف مورد جديد للمنصة في ثوان</div>
+            </div>
+            <div class="quick-action-card" onclick="addCustomer()">
+                <div class="quick-action-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="quick-action-title">إضافة عميل جديد</div>
+                <div class="quick-action-desc">سجل عميل جديد بسرعة وسهولة</div>
+            </div>
+            <div class="quick-action-card" onclick="openUploadModal()">
+                <div class="quick-action-icon"><i class="fas fa-file-excel"></i></div>
+                <div class="quick-action-title">تحميل الأصناف</div>
+                <div class="quick-action-desc">ارفع ملف Excel لإضافة الأصناف</div>
+            </div>
+            <div class="quick-action-card" onclick="addTransaction()">
+                <div class="quick-action-icon"><i class="fas fa-receipt"></i></div>
+                <div class="quick-action-title">إضافة معاملة</div>
+                <div class="quick-action-desc">سجل معاملة جديدة فوراً</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity">
+            <div class="activity-header">
+                <div class="activity-title">
+                    <i class="fas fa-history"></i>النشاط الأخير
+                </div>
+                <button class="tab-btn" style="padding: 8px 20px; font-size: 13px; margin-left: auto;"
+                    onclick="viewAllActivity()">عرض الكل</button>
+            </div>
+            <div class="activity-item activity-success">
+                <div class="activity-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="activity-content">
+                    <div class="activity-title-text">تم تأكيد طلب #2456</div>
+                    <div class="activity-time">منذ 5 دقائق</div>
+                </div>
+            </div>
+            <div class="activity-item activity-primary">
+                <div class="activity-icon"><i class="fas fa-user-plus"></i></div>
+                <div class="activity-content">
+                    <div class="activity-title-text">تم إضافة عميل جديد</div>
+                    <div class="activity-time">منذ 12 دقيقة</div>
+                </div>
+            </div>
+            <div class="activity-item activity-warning">
+                <div class="activity-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="activity-content">
+                    <div class="activity-title-text">تحذير مخزون منخفض</div>
+                    <div class="activity-time">منذ ساعة</div>
+                </div>
+            </div>
+            <div class="activity-item activity-danger">
+                <div class="activity-icon"><i class="fas fa-times-circle"></i></div>
+                <div class="activity-content">
+                    <div class="activity-title-text">طلب #2314 ملغى</div>
+                    <div class="activity-time">منذ 2 ساعة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeUploadModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-header">
+                <h2 class="modal-title">تحميل الأصناف</h2>
+                <p class="modal-subtitle">ارفع ملف Excel أو اكتب البيانات مباشرة</p>
+            </div>
+
+            <!-- Usage Instructions -->
+            <div
+                style="background: rgba(93, 91, 157, 0.05); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; font-size: 14px; color: var(--text-muted);">
+                <strong>تعليمات الاستخدام:</strong><br>
+                - للرفع: استخدم ملف Excel بأعمدة (الاسم، الكمية، السعر، الوصف).<br>
+                - للكتابة: أدخل البيانات يدوياً، سطر واحد لكل صنف (مثال: اسم الصنف | 100 | 50 | وصف).<br>
+                - يدعم حتى 500 صنف في الجلسة الواحدة.
+            </div>
+
+            <!-- Toggle between Upload and Manual -->
+            <div style="display: flex; gap: 12px; margin-bottom: 24px;">
+                <button class="tab-btn active" id="uploadTabBtn" onclick="switchUploadTab('upload')">رفع ملف</button>
+                <button class="tab-btn" id="manualTabBtn" onclick="switchUploadTab('manual')">إدخال يدوي</button>
+            </div>
+
+            <!-- File Upload Tab -->
+            <div id="uploadTab" class="file-upload-area" style="display: block;">
+                <i class="fas fa-file-excel file-upload-icon"></i>
+                <div class="file-upload-text">اضغط هنا أو اسحب الملف</div>
+                <div class="file-upload-desc">يدعم ملفات Excel (.xlsx, .xls)</div>
+                <input type="file" id="fileInput" class="file-input" accept=".xlsx,.xls">
+            </div>
+
+            <!-- Manual Entry Tab -->
+            <div id="manualTab" style="display: none; margin-bottom: 24px;">
+                <textarea id="manualInput"
+                    placeholder="أدخل البيانات هنا، سطر واحد لكل صنف. مثال:&#10;لابتوب Dell | 10 | 2500 | جهاز كمبيوتر محمول عالي الأداء&#10;فأرة لاسلكية | 50 | 150 | فأرة لاسلكية دقيقة الحركة&#10;... (استمر في إضافة الأصناف)"
+                    style="width: 100%; height: 150px; padding: 16px; border: 2px solid var(--border); border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 14px; resize: vertical; background: var(--card-dark); color: var(--text);"></textarea>
+            </div>
+
+            <div id="dataList"
+                style="margin-top: 24px; background: var(--card-dark); border-radius: 12px; padding: 16px; max-height: 200px; overflow-y: auto;">
+                <ul id="addedItems"></ul>
+            </div>
+
+            <button class="upload-btn" id="uploadBtn" onclick="processData()">
+                <span class="loading-spinner" id="uploadSpinner"></span>
+                <i class="fas fa-cogs"></i> معالجة البيانات
+            </button>
+            <button class="clear-btn" onclick="clearData()">مسح البيانات</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon"><i class="fas fa-check-circle"></i></div>
+        <div>
+            <div id="toastTitle">تم الإضافة بنجاح!</div>
+            <div id="toastMessage" style="font-size: 0.95rem; opacity: 0.95;">المورد تم إضافته للمنصة</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
